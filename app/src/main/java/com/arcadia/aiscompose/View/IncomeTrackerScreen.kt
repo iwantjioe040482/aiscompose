@@ -78,14 +78,14 @@ fun IncomeTrackerScreen(token: String) {
     ) {
         Spacer(modifier = Modifier.height(48.dp))
 
-        Text(
-            text = "Income Tracker",
-            style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .fillMaxWidth() // <- penting agar bisa center
-                .padding(bottom = 2.dp)
-        )
+//        Text(
+//            text = "Income Tracker",
+//            style = MaterialTheme.typography.titleMedium,
+//            textAlign = TextAlign.Center,
+//            modifier = Modifier
+//                .fillMaxWidth() // <- penting agar bisa center
+//                .padding(bottom = 2.dp)
+//        )
 
         // COA Dropdown
         COADropdownMenu(

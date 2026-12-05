@@ -89,14 +89,14 @@ fun ExpenseTrackerScreen(token: String) {
     ) {
         Spacer(modifier = Modifier.height(40.dp))
 
-        Text(
-            text = "Expense Tracker",
-            style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .fillMaxWidth() // <- penting agar bisa center
-                .padding(bottom = 1.dp)
-        )
+//        Text(
+//            text = "Expense Tracker",
+//            style = MaterialTheme.typography.titleMedium,
+//            textAlign = TextAlign.Center,
+//            modifier = Modifier
+//                .fillMaxWidth() // <- penting agar bisa center
+//                .padding(bottom = 1.dp)
+//        )
 
         // Transaction Dropdown - Left-Right (1 row, 2 columns)
         Row(

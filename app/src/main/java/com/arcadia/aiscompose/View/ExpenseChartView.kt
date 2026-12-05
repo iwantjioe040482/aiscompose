@@ -19,12 +19,13 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.safeDrawingPadding
 
 @Composable
-fun ExpenseChartView(expenses: List<Expense>) {
+fun ExpenseChartView(expenses: List<Expense>,
+                     modifier: Modifier = Modifier) {
     val isDarkTheme = isSystemInDarkTheme()
     Column (
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
-            .safeDrawingPadding()
+//            .safeDrawingPadding()
     ){
         Spacer(modifier = Modifier.height(48.dp))
         //var selectedCoa by remember { mutableStateOf<String?>(null) }

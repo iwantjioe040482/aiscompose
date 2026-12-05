@@ -10,6 +10,10 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.fillMaxSize
 import com.arcadia.aiscompose.Model.Expense
 import com.arcadia.aiscompose.Repository.TransactionViewModelFactory
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.material3.MaterialTheme
 
 @Composable
 fun ExpenseScreen(token: String) {
@@ -24,39 +28,47 @@ fun ExpenseScreen(token: String) {
 //    }
 
     val factory = remember { TransactionViewModelFactory(token) }
-    val vm2 : TransactionViewModel = viewModel(factory = factory)
+    val vm2: TransactionViewModel = viewModel(factory = factory)
 
     LaunchedEffect(token) {
         vm2.setToken(token)
         vm2.fetchExpenseReport()
     }
 
-    val data : List<Expense> = vm2.expenseList
+    val data: List<Expense> = vm2.expenseList
 
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+    ) {
 
-    // Tampilkan layar hanya jika data sudah diisi
-    if (data.isNotEmpty()) {
+        // Tampilkan layar hanya jika data sudah diisi
+        if (data.isNotEmpty()) {
 
-//        Column(modifier = Modifier
-//            .padding(8.dp)) {
-//            Spacer(modifier = Modifier.height(32.dp))
-//
-//            LazyColumn {
-//                items(data) { item: Expense ->
-//                    Box(
-//                        modifier = Modifier
-//                            .fillMaxWidth()
-//                            .height(300.dp)
-//                            .padding(16.dp)
-//                    ) {
-                        ExpenseChartView(expenses = data) // 👈 satu chart per item
-//                    }
-//                }
-//            }
-//        }
-    } else {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
+    //        Column(modifier = Modifier
+    //            .padding(8.dp)) {
+    //            Spacer(modifier = Modifier.height(32.dp))
+    //
+    //            LazyColumn {
+    //                items(data) { item: Expense ->
+    //                    Box(
+    //                        modifier = Modifier
+    //                            .fillMaxWidth()
+    //                            .height(300.dp)
+    //                            .padding(16.dp)
+    //                    ) {
+            ExpenseChartView(expenses = data,
+                modifier = Modifier.fillMaxSize()) // 👈 satu chart per item
+    //                    }
+    //                }
+    //            }
+    //        }
+        } else {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(  modifier = Modifier.align(Alignment.Center),
+                    color = MaterialTheme.colorScheme.primary)
+            }
         }
     }
 }
