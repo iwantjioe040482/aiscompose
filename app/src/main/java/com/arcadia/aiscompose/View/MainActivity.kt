@@ -13,10 +13,18 @@ import com.arcadia.aiscompose.ui.theme.ArcadiaTheme
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.MutableState
 import androidx.activity.enableEdgeToEdge
+import com.arcadia.aiscompose.BuildConfig
+import com.arcadia.aiscompose.security.SecurityGate
 
 class MainActivity  : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!BuildConfig.DEBUG &&
+            !SecurityGate.isAppTrusted(this)
+        ) {
+            finish()
+            return
+        }
         enableEdgeToEdge()
         setContent {
 //            MaterialTheme {

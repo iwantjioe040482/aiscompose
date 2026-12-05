@@ -28,7 +28,9 @@ import com.arcadia.aiscompose.Model.ElectricityView
 import com.arcadia.aiscompose.Model.WaterView
 import com.arcadia.aiscompose.Repository.WaterViewModelFactory
 import com.arcadia.aiscompose.Repository.ElectricityViewModelFactory
-
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 
 @Composable
 fun isLandscape(): Boolean {
@@ -67,11 +69,14 @@ fun HomeScreen(token: String) {
         val scrollState = rememberScrollState()
         Row (modifier = Modifier.fillMaxSize()
             .horizontalScroll(scrollState)
+            .windowInsetsPadding(WindowInsets.safeDrawing)
             .padding(8.dp)
         ) {
             Column(modifier = Modifier
                 .weight(1f)
-                .padding(8.dp)) {
+                .padding(8.dp)
+                .fillMaxSize()
+                ) {
                 Spacer(modifier = Modifier.height(32.dp))
                 //val values by vm.electricityList.collectAsState()
                 val values : List<ElectricityView> = viewModel2.electricityList
@@ -122,6 +127,8 @@ fun HomeScreen(token: String) {
         }
     } else {
             Column(modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.safeDrawing)
                 .padding(1.dp)) {
                 //val values by vm.electricityList.collectAsState()
                 val values : List<ElectricityView> = viewModel2.electricityList

@@ -23,7 +23,10 @@ import com.arcadia.aiscompose.ViewModel.WaterViewModel
 import com.arcadia.aiscompose.Model.Water
 import com.arcadia.aiscompose.Model.WaterView
 import com.arcadia.aiscompose.Repository.WaterViewModelFactory
-
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.imePadding
 
 @Composable
 fun WaterInputScreen(token: String) {
@@ -51,7 +54,12 @@ fun WaterInputScreen(token: String) {
     var date by remember { mutableStateOf(today) }
     var value by remember { mutableStateOf("") }
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .imePadding()
+    ) {
         val isLandscape = maxWidth > maxHeight
 
         if (isLandscape) {
@@ -133,7 +141,9 @@ fun WaterInputScreen(token: String) {
             }
         } else {
             // 📱 Layout untuk mode Portrait
-            Column(modifier = Modifier.padding(16.dp)) {
+            Column(modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp)) {
                 Spacer(modifier = Modifier.height(32.dp))
 
                 Text("Water List", style = MaterialTheme.typography.headlineSmall)

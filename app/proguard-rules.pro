@@ -19,3 +19,66 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+############################################
+# GENERAL OBFUSCATION
+############################################
+
+-repackageclasses 'x'
+-allowaccessmodification
+-overloadaggressively
+
+-renamesourcefileattribute SourceFile
+-keepattributes Exceptions,InnerClasses,Signature
+
+############################################
+# REMOVE DEBUG INFORMATION
+############################################
+
+-assumenosideeffects class android.util.Log {
+    public static *** d(...);
+    public static *** v(...);
+    public static *** i(...);
+}
+
+############################################
+# KOTLIN
+############################################
+
+-keep class kotlin.Metadata { *; }
+
+############################################
+# COROUTINES
+############################################
+
+-keepclassmembers class kotlinx.coroutines.** {
+    volatile <fields>;
+}
+
+############################################
+# SERIALIZATION / REFLECTION
+############################################
+
+-keepattributes *Annotation*
+
+############################################
+# PARCELABLE
+############################################
+
+-keepclassmembers class * implements android.os.Parcelable {
+    public static final android.os.Parcelable$Creator *;
+}
+
+############################################
+# NETWORK / JSON
+############################################
+
+# Tambahkan keep rules Gson, Retrofit,
+# Moshi atau library JSON sesuai library
+# yang benar-benar digunakan aplikasi.
+
+############################################
+# APPLICATION
+############################################
+
+# Jangan menggunakan keep seluruh package.
+# Biarkan R8 meng-obfuscate class aplikasi.

@@ -36,6 +36,24 @@ class SidebarViewModel : ViewModel() {
                         label = "Report",
                         id = "Report",
                         children = listOf(
+                            MenuItem(label = "Trend Report", id = "Trend",
+                                children = listOf(
+                                    MenuItem(label = "Monthly", id = "Monthly",
+                                        children = listOf(
+                                            MenuItem(route = "ExpTrend", label = "Expense Trend Report", id = "ExpTrend"),
+                                            MenuItem(route = "IncTrend", label = "Income Trend Report", id = "IncTrend"),
+                                    )
+                                    ),
+                                    MenuItem(label = "Yearly",
+                                        id = "YearlyReport",
+                                        children = listOf(
+                                            MenuItem(route = "YearlyExpTrend", label = "Expense Trend Report", id = "YearlyExpTrend"),
+                                            MenuItem(route = "YearlyIncTrend", label = "Income Trend Report", id = "YearlyIncTrend"),
+                                        )
+                                    ),
+
+                                )
+                            ),
                             MenuItem(route = "Daily", label = "Expense Daily", id = "Daily"),
                             MenuItem(
                                 label = "Monthly",
@@ -53,6 +71,7 @@ class SidebarViewModel : ViewModel() {
                                     MenuItem(route = "GroupIncome", label = "Group Income Monthly", id = "GroupIncome"),
                                 )
                             ),
+
                             MenuItem(route = "COA", label = "Chart Of Account", id = "COA"),
                             MenuItem(route = "Tax", label = "Tax", id = "Tax"),
                             MenuItem(route = "CreditCard", label = "Credit Card", id = "CreditCard"),

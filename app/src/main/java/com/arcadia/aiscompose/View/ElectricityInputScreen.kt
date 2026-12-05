@@ -30,6 +30,10 @@ import com.arcadia.aiscompose.Model.WaterView
 import com.arcadia.aiscompose.Repository.ElectricityViewModelFactory
 import com.arcadia.aiscompose.Repository.WaterViewModelFactory
 import com.arcadia.aiscompose.ViewModel.WaterViewModel
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.imePadding
 
 @Composable
 fun ElectricityInputScreen(token: String) {
@@ -55,7 +59,12 @@ fun ElectricityInputScreen(token: String) {
     var date by remember { mutableStateOf(today) }
     var value by remember { mutableStateOf("") }
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .imePadding()
+    ) {
         val isLandscape = maxWidth > maxHeight
 
         if (isLandscape) {
@@ -135,7 +144,9 @@ fun ElectricityInputScreen(token: String) {
             }
         } else {
             // Tampilan untuk portrait
-            Column(modifier = Modifier.padding(16.dp)) {
+            Column(modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp)) {
                 Spacer(modifier = Modifier.height(32.dp))
 
                 Text("Electricity List", style = MaterialTheme.typography.headlineSmall)

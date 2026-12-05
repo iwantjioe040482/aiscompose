@@ -2,6 +2,7 @@ package com.arcadia.aiscompose
 
 import retrofit2.http.*
 import com.arcadia.aiscompose.Model.COAItem
+import com.arcadia.aiscompose.Model.TrendMonth
 import com.arcadia.aiscompose.Model.Transaction
 import com.arcadia.aiscompose.Model.TransactionView
 import com.arcadia.aiscompose.Model.BalanceResponse
@@ -66,6 +67,9 @@ interface TransactionApi {
     @GET("cash")
     suspend fun getCash(@Header("Authorization") token: String): List<CashFlow>
     //suspend fun getPivot(@Header("Authorization") token: String): List<Map<String, String>>
+
+    @GET("monthly-trend")
+    suspend fun getTrend(@Header("Authorization") token: String): List<TrendMonth>
 
     @GET("cashflow")
     suspend fun getCashFlow(@Header("Authorization") token: String): List<MonthlyPivot>

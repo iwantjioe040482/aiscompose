@@ -236,6 +236,10 @@ fun MainScreen(tokenState: MutableState<String?>,  onLogout: () -> Unit,viewMode
                     Text("Memuat data...", style = MaterialTheme.typography.bodyLarge)
                 } else {
                     when (selectedItem?.route) {
+                        "ExpTrend" -> MonthlyTrendScreen(token)
+                        "IncTrend" -> MonthlyIncTrendScreen(token)
+                        "YearlyExpTrend" -> YearlyTrendScreen(token)
+                        "YearlyIncTrend" -> YearlyIncTrendScreen(token)
                         "Home" -> HomeScreen(token)
                         "Chat" -> ChatScreen()
                         "WaterInput" -> WaterInputScreen(token)
