@@ -10,6 +10,7 @@ import com.arcadia.aiscompose.Repository.GroupItemRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.StateFlow
 
 class GroupItemViewModel : ViewModel() {
     private val _token = MutableStateFlow("")
@@ -20,6 +21,15 @@ class GroupItemViewModel : ViewModel() {
 
     private val _waterList = mutableStateListOf<GroupItem>()
     val waterList: List<GroupItem> get() = _waterList
+
+    private val _loading = MutableStateFlow(false)
+    val loading: StateFlow<Boolean> = _loading
+
+    private val _error = MutableStateFlow("")
+    val error: StateFlow<String> = _error
+
+    private val _groupList = MutableStateFlow<List<GroupItem>>(emptyList())
+    val groupList: StateFlow<List<GroupItem>> = _groupList
 
 //    val _balance = MutableStateFlow(0.0)
 //    val balance: StateFlow<Double> = _balance
@@ -55,12 +65,18 @@ class GroupItemViewModel : ViewModel() {
                 _waterList.clear()          // 🔴 Hapus data lama
                 _waterList.addAll (data)
 
+                _groupList.value= data
+
                 //val data = api.getWaterList()
                 //_waterList.value = data
 
             } catch (e: Exception) {
                 e.printStackTrace()
                 Log.d("GroupItemDebug", "Error fetchGroupItem  ${e.message}")
+                _error.value = e.message ?: "Gagal mengambil Group Item"
+            }
+            finally {
+                _loading.value = false
             }
         }
     }

@@ -20,6 +20,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.arcadia.aiscompose.Model.HomePart
 import com.arcadia.aiscompose.Repository.HomePartViewModelFactory
 import com.arcadia.aiscompose.ViewModel.HomePartViewModel
+import androidx.compose.runtime.collectAsState
+import com.arcadia.aiscompose.ViewModel.GroupItemViewModel
+import com.arcadia.aiscompose.Repository.GroupItemViewModelFactory
 
 @Composable
 fun HomePartScreen(token: String) {
@@ -31,6 +34,19 @@ fun HomePartScreen(token: String) {
     var partNumber by remember { mutableStateOf("") }
     var groupName by remember { mutableStateOf("") }
     var typeId by remember { mutableStateOf("2") }
+
+
+    // Gunakan instance ApiService Retrofit yang sudah ada di project.
+    val groupFactory = remember {
+        GroupItemViewModelFactory(token)
+    }
+
+    val groupViewModel: GroupItemViewModel =
+        viewModel(factory = groupFactory)
+
+    val groupList by groupViewModel.groupList.collectAsState()
+    val groupLoading by groupViewModel.loading.collectAsState()
+    val groupError by groupViewModel.error.collectAsState()
 
     var showScanner by remember { mutableStateOf(false) }
 
@@ -47,9 +63,43 @@ fun HomePartScreen(token: String) {
     LaunchedEffect(token) {
         viewModel.setToken(token)
         viewModel.fetchHomePart()
+        groupViewModel.fetchGroupItem()
     }
 
     val waterList : List<HomePart> = viewModel.waterList
+
+    fun handleScannedBarcode(barcode: String) {
+
+        val scannedSN = barcode.trim()
+
+        // Cari berdasarkan SN / Part Number
+        val existingPart = waterList.firstOrNull {
+            it.partNumber?.trim()?.equals(scannedSN, ignoreCase = true) == true
+        }
+
+        if (existingPart != null) {
+
+            // MODE EDIT
+            editId = existingPart.partId
+            partName = existingPart.partName ?: ""
+            partNumber = existingPart.partNumber ?: scannedSN
+            groupName = existingPart.groupName ?: ""
+            typeId = "2"
+
+            errorMessage = ""
+
+        } else {
+
+            // MODE ADD
+            editId = 0
+            partName = ""
+            partNumber = scannedSN
+            groupName = ""
+            typeId = "2"
+
+            errorMessage = "SN belum terdaftar. Silakan input data baru."
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -79,11 +129,45 @@ fun HomePartScreen(token: String) {
                 modifier = Modifier.padding(16.dp)
             ) {
 
-                Text(
-                    text = "Input Data Item",
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
-                )
+//                Text(
+//                    text = "Input Data Item",
+//                    fontSize = 18.sp,
+//                    fontWeight = FontWeight.Bold
+//                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = if (editId == 0) "Input Data Item" else "Edit Data Item",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Surface(
+                        color = if (editId == 0)
+                            Color(0xFFE3F2FD)
+                        else
+                            Color(0xFFFFF3E0),
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Text(
+                            text = if (editId == 0) "ADD MODE" else "EDIT MODE",
+                            modifier = Modifier.padding(
+                                horizontal = 10.dp,
+                                vertical = 5.dp
+                            ),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (editId == 0)
+                                Color(0xFF1565C0)
+                            else
+                                Color(0xFFE65100)
+                        )
+                    }
+                }
 
                 Spacer(modifier = Modifier.height(12.dp))
 
@@ -119,6 +203,30 @@ fun HomePartScreen(token: String) {
 
                 Spacer(modifier = Modifier.height(10.dp))
 
+                SearchableGroupDropdown(
+                    selectedGroup = groupName,
+                    onGroupSelected = { selected ->
+                        groupName = selected
+                    },
+                    groupList = groupList
+                )
+                if (groupLoading) {
+                    LinearProgressIndicator(
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+
+                if (groupError.isNotEmpty()) {
+                    Text(
+                        text = groupError,
+                        color = Color.Red,
+                        fontSize = 12.sp
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+
                 OutlinedTextField(
                     value = typeId,
                     onValueChange = { typeId = it },
@@ -129,6 +237,7 @@ fun HomePartScreen(token: String) {
                     ),
                     singleLine = true
                 )
+
 
                 if (errorMessage.isNotEmpty()) {
                     Text(
@@ -176,7 +285,7 @@ fun HomePartScreen(token: String) {
 //                            val newId =
 //                                (parts.maxOfOrNull { it.partId } ?: 0) + 1
 
-                            viewModel.submitHomePart(HomePart(1, partName.trim(), partNumber.trim()))
+                            viewModel.submitHomePart(HomePart(1, partName.trim(), partNumber.trim(), groupName.trim()))
 //                            value = ""
                             viewModel.fetchHomePart()
 //                            viewModel.fetchWaterBill()
@@ -261,7 +370,7 @@ fun HomePartScreen(token: String) {
             TableText("Item Name", 1.3f, Color.White)
             TableText("Barcode", 1.3f, Color.White)
             TableText("Group Name", 1.3f, Color.White)
-            TableText("Type", 0.5f, Color.White)
+//            TableText("Type", 0.5f, Color.White)
             TableText("Action", 0.8f, Color.White)
         }
 
@@ -299,10 +408,10 @@ fun HomePartScreen(token: String) {
                         1.3f
                     )
 
-                    TableText(
-                        "2",
-                        0.5f
-                    )
+//                    TableText(
+//                        "2",
+//                        0.5f
+//                    )
 
                     Row(
                         modifier = Modifier.weight(0.8f)
@@ -358,7 +467,8 @@ fun HomePartScreen(token: String) {
             text = {
                 BarcodeScanner(
                     onBarcodeDetected = { barcode ->
-                        partNumber = barcode
+                        handleScannedBarcode(barcode)
+//                        partNumber = barcode
                         showScanner = false
                     },
                     onClose = {

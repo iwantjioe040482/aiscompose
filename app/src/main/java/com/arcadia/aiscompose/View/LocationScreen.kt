@@ -1,5 +1,6 @@
 package com.arcadia.aiscompose.View
 
+import android.util.Log
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -127,12 +128,17 @@ fun LocationScreen(token: String) {
                             locationName = locationName.trim()
                         )
 
+                        Log.e(
+                            "LocationScreen",
+                            "Update failed: ${location}"
+                        )
+
                         if (editId == 0) {
 
 //                            val newId =
 //                                (parts.maxOfOrNull { it.partId } ?: 0) + 1
 
-                            viewModel.submitLocation(Location(1, locationName.trim()))
+                            viewModel.submitLocation(location)
 //                            value = ""
                             viewModel.fetchLocation()
 //                            viewModel.fetchWaterBill()

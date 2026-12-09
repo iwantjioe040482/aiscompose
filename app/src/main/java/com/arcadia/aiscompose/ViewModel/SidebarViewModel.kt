@@ -25,10 +25,20 @@ class SidebarViewModel : ViewModel() {
                     MenuItem(route = "Home", label = "Home", id = "Home"),
                     MenuItem(route = "Chat", label = "Chat", id = "Chat"),
                     MenuItem(route = "PartInput", label = "Vehicle Part", id = "PartInput"),
+
+                    MenuItem(
+                        label = "Master Data",
+                        id = "MasterData",
+                        children = listOf(
+
+                            MenuItem(route = "GroupItemInput", label = "Group Item", id = "GroupItemInput"),
                     MenuItem(route = "HomePartInput", label = "Item", id = "HomePartInput"),
                     MenuItem(route = "LocationInput", label = "Location", id = "LocationInput"),
                     MenuItem(route = "Inventory", label = "Inventory", id = "Inventory"),
-                    MenuItem(route = "GroupItemInput", label = "Group Item", id = "GroupItemInput"),
+                   MenuItem(route = "SupplierInput", label = "Supplier", id = "SupplierInput"),
+                    MenuItem(route = "PricelistInput", label = "Pricelist", id = "PricelistInput")
+                            )
+                    ),
                     MenuItem(
                         label = "House",
                         id = "House",

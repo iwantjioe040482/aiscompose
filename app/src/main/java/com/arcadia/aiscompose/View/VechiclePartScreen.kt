@@ -265,7 +265,7 @@ fun VehiclePartScreen(token: String) {
             TableText("Part Name", 1.3f, Color.White)
             TableText("Part Number", 1.3f, Color.White)
             TableText("Group Name", 0.5f, Color.White)
-            TableText("Type", 0.5f, Color.White)
+//            TableText("Type", 0.5f, Color.White)
             TableText("Action", 0.8f, Color.White)
         }
 
@@ -303,10 +303,10 @@ fun VehiclePartScreen(token: String) {
                         1.3f
                     )
 
-                    TableText(
-                        "1",
-                        0.5f
-                    )
+//                    TableText(
+//                        "1",
+//                        0.5f
+//                    )
 
                     Row(
                         modifier = Modifier.weight(0.8f)

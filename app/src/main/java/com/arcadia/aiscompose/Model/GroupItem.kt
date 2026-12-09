@@ -1,4 +1,3 @@
-
 package com.arcadia.aiscompose.Model
 
 import com.google.gson.annotations.SerializedName

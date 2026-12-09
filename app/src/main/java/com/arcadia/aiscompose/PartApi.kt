@@ -6,6 +6,9 @@ import com.arcadia.aiscompose.Model.Location
 import com.arcadia.aiscompose.Model.VehiclePart
 import com.arcadia.aiscompose.Model.InventoryItem
 import com.arcadia.aiscompose.Model.InventoryRequest
+import com.arcadia.aiscompose.Model.Pricelist
+import com.arcadia.aiscompose.Model.PricelistResponse
+import com.arcadia.aiscompose.Model.Supplier
 import retrofit2.http.*
 import okhttp3.ResponseBody
 import retrofit2.Response
@@ -41,6 +44,24 @@ interface PartApi {
 
     @PUT("parthome/{id}")
     suspend fun updateHomePart(@Header("Authorization") token: String,@Path("id") id: Int,@Body data: HomePart): Response<ResponseBody>
+
+    @GET("supplier")
+    suspend fun getSupplierList(@Header("Authorization") token: String): List<Supplier>
+
+    @POST("supplier")
+    suspend fun submitSupplier(@Header("Authorization") token: String,@Body data: Supplier)
+
+    @PUT("supplier/{id}")
+    suspend fun updateSupplier(@Header("Authorization") token: String,@Path("id") id: Int,@Body data: Supplier): Response<ResponseBody>
+
+    @GET("pricelist")
+    suspend fun getPricelistList(@Header("Authorization") token: String): PricelistResponse
+
+    @POST("pricelist")
+    suspend fun submitPricelist(@Header("Authorization") token: String,@Body data: Pricelist)
+
+    @PUT("pricelist/{id}")
+    suspend fun updatePricelist(@Header("Authorization") token: String,@Path("id") id: Int,@Body data: Pricelist): Response<ResponseBody>
 
     @GET("location")
     suspend fun getLocationList(@Header("Authorization") token: String): List<Location>
