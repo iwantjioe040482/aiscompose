@@ -34,7 +34,12 @@ import androidx.compose.material.icons.filled.QrCodeScanner
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
-
+import android.app.DatePickerDialog
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -165,6 +170,17 @@ fun PricelistFormScreen(
     var name by remember { mutableStateOf("") }
     var sn by remember { mutableStateOf("") }
     var price by remember { mutableStateOf("0") }
+//    var toDateDate by remember {
+//        mutableStateOf(
+//            SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+//        )
+//    }
+
+    var toDateDate by remember {
+        mutableStateOf("")
+    }
+
+    val toDateTime = "23:59:59"
 
     var selectedSupplier by remember {
         mutableStateOf<Supplier?>(null)
@@ -184,6 +200,15 @@ fun PricelistFormScreen(
 
     val interactionSource = remember {
         MutableInteractionSource()
+    }
+
+    fun formatMySqlDateTime(date: Date): String {
+        val sdf = SimpleDateFormat(
+            "yyyy-MM-dd HH:mm:ss",
+            Locale.US
+        )
+        sdf.timeZone = TimeZone.getTimeZone("Asia/Jakarta")
+        return sdf.format(date)
     }
 
     fun findPartByBarcode(code: String) {
@@ -392,6 +417,112 @@ fun PricelistFormScreen(
                     singleLine = true
                 )
 
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+
+                    Text(
+                        text = "To Date",
+                        fontWeight = FontWeight.Medium
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+
+                        // TANGGAL - BISA DIUBAH
+                        Box(modifier = Modifier.weight(1.5f)) {
+
+                            OutlinedTextField(
+                                value = toDateDate,
+                                onValueChange = {},
+                                readOnly = true,
+                                label = { Text("Tanggal") },
+                                trailingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Default.ArrowDropDown,
+                                        contentDescription = "Pilih tanggal"
+                                    )
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                singleLine = true
+                            )
+
+                            Box(
+                                modifier = Modifier
+                                    .matchParentSize()
+                                    .clickable(
+                                        interactionSource = interactionSource,
+                                        indication = null
+                                    ) {
+
+                                        val calendar = Calendar.getInstance()
+
+//                                        val parsedDate = SimpleDateFormat(
+//                                            "yyyy-MM-dd",
+//                                            Locale.US
+//                                        ).parse(toDateDate)
+//                                        if (parsedDate != null) {
+//                                            calendar.time = parsedDate
+//                                        }
+
+                                        // Parse tanggal hanya jika tidak kosong
+                                        if (toDateDate.isNotBlank()) {
+                                            try {
+                                                val dateFormat = SimpleDateFormat(
+                                                    "yyyy-MM-dd",
+                                                    Locale.US
+                                                ).apply {
+                                                    isLenient = false
+                                                }
+
+                                                val parsedDate = dateFormat.parse(toDateDate)
+
+                                                if (parsedDate != null) {
+                                                    calendar.time = parsedDate
+                                                }
+                                            } catch (e: Exception) {
+                                                // Gunakan tanggal hari ini jika format tidak valid
+                                                calendar.time = Calendar.getInstance().time
+                                            }
+                                        }
+
+
+                                        DatePickerDialog(
+                                            context,
+                                            { _, year, month, day ->
+
+                                                toDateDate = String.format(
+                                                    Locale.US,
+                                                    "%04d-%02d-%02d",
+                                                    year,
+                                                    month + 1,
+                                                    day
+                                                )
+
+                                            },
+                                            calendar.get(Calendar.YEAR),
+                                            calendar.get(Calendar.MONTH),
+                                            calendar.get(Calendar.DAY_OF_MONTH)
+                                        ).show()
+                                    }
+                            )
+                        }
+
+                        // JAM - TIDAK BISA DIUBAH
+                        OutlinedTextField(
+                            value = toDateTime,
+                            onValueChange = {},
+                            readOnly = true,
+                            label = { Text("Waktu") },
+                            modifier = Modifier.weight(1f),
+                            singleLine = true
+                        )
+                    }
+                }
+
                 Box (
                     modifier = Modifier.fillMaxWidth()
                 ){
@@ -466,8 +597,14 @@ fun PricelistFormScreen(
                             priceId = 1,
                             partName =  selectedPart!!.partId.toString()?: "",
                             supplierNumber = selectedSupplier!!.supplierId.toString()?: "",
-                            fromDate =  System.currentTimeMillis().toString(),
-                            toDate = System.currentTimeMillis().toString(),
+                            fromDate = formatMySqlDateTime(Date()),
+//                            fromDate =  System.currentTimeMillis().toString(),
+//                            toDate = System.currentTimeMillis().toString(),
+                            toDate = if (toDateDate.isNotBlank()) {
+                                "$toDateDate $toDateTime"
+                            } else {
+                                null
+                            },
                             price = price.toDoubleOrNull() ?: 0.0
                         )
                     )

@@ -92,9 +92,9 @@ fun HomePartScreen(token: String) {
 
             // MODE ADD
             editId = 0
-            partName = ""
+//            partName = ""
             partNumber = scannedSN
-            groupName = ""
+//            groupName = ""
             typeId = "2"
 
             errorMessage = "SN belum terdaftar. Silakan input data baru."
@@ -109,13 +109,13 @@ fun HomePartScreen(token: String) {
             .padding(16.dp)
     ) {
 
-        Text(
-            text = "MASTER ITEM",
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold
-        )
+//        Text(
+//            text = "MASTER ITEM",
+//            fontSize = 22.sp,
+//            fontWeight = FontWeight.Bold
+//        )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(14.dp))
 
         Card(
             modifier = Modifier.fillMaxWidth(),
@@ -126,7 +126,10 @@ fun HomePartScreen(token: String) {
         ) {
 
             Column(
-                modifier = Modifier.padding(16.dp)
+//                modifier = Modifier.padding(16.dp)
+                modifier = Modifier
+                    .padding(12.dp)
+                    .verticalScroll(rememberScrollState())
             ) {
 
 //                Text(
@@ -142,7 +145,7 @@ fun HomePartScreen(token: String) {
                 ) {
                     Text(
                         text = if (editId == 0) "Input Data Item" else "Edit Data Item",
-                        fontSize = 18.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Bold
                     )
 
@@ -156,7 +159,7 @@ fun HomePartScreen(token: String) {
                         Text(
                             text = if (editId == 0) "ADD MODE" else "EDIT MODE",
                             modifier = Modifier.padding(
-                                horizontal = 10.dp,
+                                horizontal = 8.dp,
                                 vertical = 5.dp
                             ),
                             fontSize = 11.sp,
@@ -169,7 +172,7 @@ fun HomePartScreen(token: String) {
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 OutlinedTextField(
                     value = partName,
@@ -179,7 +182,7 @@ fun HomePartScreen(token: String) {
                     singleLine = true
                 )
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 OutlinedTextField(
                     value = partNumber,
@@ -201,7 +204,7 @@ fun HomePartScreen(token: String) {
                     }
                 )
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 SearchableGroupDropdown(
                     selectedGroup = groupName,
@@ -224,19 +227,19 @@ fun HomePartScreen(token: String) {
                     )
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
 
-                OutlinedTextField(
-                    value = typeId,
-                    onValueChange = { typeId = it },
-                    label = { Text("Type ID (Optional)") },
-                    modifier = Modifier.fillMaxWidth(),
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Number
-                    ),
-                    singleLine = true
-                )
+//                OutlinedTextField(
+//                    value = typeId,
+//                    onValueChange = { typeId = it },
+//                    label = { Text("Type ID (Optional)") },
+//                    modifier = Modifier.fillMaxWidth(),
+//                    keyboardOptions = KeyboardOptions(
+//                        keyboardType = KeyboardType.Number
+//                    ),
+//                    singleLine = true
+//                )
 
 
                 if (errorMessage.isNotEmpty()) {
@@ -247,7 +250,7 @@ fun HomePartScreen(token: String) {
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 Button(
                     onClick = {
@@ -349,22 +352,22 @@ fun HomePartScreen(token: String) {
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
         Text(
             text = "Data Master Item",
-            fontSize = 18.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Bold
         )
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
         // TABLE HEADER
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(Color(0xFF263A5B))
-                .padding(10.dp)
+                .padding(5.dp)
         ) {
             TableText("No", 0.5f, Color.White)
             TableText("Item Name", 1.3f, Color.White)
@@ -375,7 +378,11 @@ fun HomePartScreen(token: String) {
         }
 
         LazyColumn(
-            modifier = Modifier.fillMaxSize()
+//            modifier = Modifier.fillMaxSize()
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .background(Color.White)
         ) {
 
             items(vehiclepartList) { part ->

@@ -63,13 +63,13 @@ fun VehiclePartScreen(token: String) {
             .padding(16.dp)
     ) {
 
-        Text(
-            text = "MASTER VEHICLE PART",
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold
-        )
+//        Text(
+//            text = "MASTER VEHICLE PART",
+//            fontSize = 22.sp,
+//            fontWeight = FontWeight.Bold
+//        )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(18.dp))
 
         Card(
             modifier = Modifier.fillMaxWidth(),
@@ -80,7 +80,9 @@ fun VehiclePartScreen(token: String) {
         ) {
 
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier
+                    .padding(12.dp)
+                    .verticalScroll(rememberScrollState())
             ) {
 
                 Text(
@@ -89,7 +91,7 @@ fun VehiclePartScreen(token: String) {
                     fontWeight = FontWeight.Bold
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 OutlinedTextField(
                     value = partName,
@@ -99,7 +101,7 @@ fun VehiclePartScreen(token: String) {
                     singleLine = true
                 )
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 OutlinedTextField(
                     value = partNumber,
@@ -121,18 +123,18 @@ fun VehiclePartScreen(token: String) {
                     }
                 )
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
-                OutlinedTextField(
-                    value = typeId,
-                    onValueChange = { typeId = it },
-                    label = { Text("Type ID (Optional)") },
-                    modifier = Modifier.fillMaxWidth(),
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Number
-                    ),
-                    singleLine = true
-                )
+//                OutlinedTextField(
+//                    value = typeId,
+//                    onValueChange = { typeId = it },
+//                    label = { Text("Type ID (Optional)") },
+//                    modifier = Modifier.fillMaxWidth(),
+//                    keyboardOptions = KeyboardOptions(
+//                        keyboardType = KeyboardType.Number
+//                    ),
+//                    singleLine = true
+//                )
 
                 if (errorMessage.isNotEmpty()) {
                     Text(
@@ -142,7 +144,7 @@ fun VehiclePartScreen(token: String) {
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 Button(
                     onClick = {
@@ -244,7 +246,7 @@ fun VehiclePartScreen(token: String) {
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
         Text(
             text = "Data Master Part",
@@ -252,7 +254,7 @@ fun VehiclePartScreen(token: String) {
             fontWeight = FontWeight.Bold
         )
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
         // TABLE HEADER
         Row(
