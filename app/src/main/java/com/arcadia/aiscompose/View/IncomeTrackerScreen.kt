@@ -1,5 +1,8 @@
 package com.arcadia.aiscompose.View
 
+import android.app.DatePickerDialog
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.runtime.*
 import com.arcadia.aiscompose.Model.Transaction
 import androidx.compose.ui.Modifier
@@ -30,9 +33,20 @@ import java.util.Date
 import java.util.Locale
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import java.util.Calendar
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+
 
 @Composable
 fun IncomeTrackerScreen(token: String) {
+
+    val context = LocalContext.current
+
+    val interactionSource = remember {
+        MutableInteractionSource()
+    }
+
     var selectedCOAId by remember { mutableStateOf<Int?>(null) }
     var coaExpanded by remember { mutableStateOf(false) }
     var description by remember { mutableStateOf("") }
@@ -50,6 +64,12 @@ fun IncomeTrackerScreen(token: String) {
 
     var transaction by remember { mutableStateOf("Cash") }
     var transactionExpanded by remember { mutableStateOf(false) }
+
+    var tgl by remember {
+//        mutableStateOf("")
+        mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()))
+    }
+
 
     LaunchedEffect(token) {
         vm2.setToken(token)
@@ -77,6 +97,113 @@ fun IncomeTrackerScreen(token: String) {
 //            .padding(4.dp)
     ) {
         Spacer(modifier = Modifier.height(48.dp))
+
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+
+            Text(
+                text = "Tanggal",
+                fontWeight = FontWeight.Medium
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+
+                // TANGGAL - BISA DIUBAH
+                Box(modifier = Modifier.weight(1.5f)) {
+
+                    OutlinedTextField(
+                        value = tgl,
+                        onValueChange = {},
+                        readOnly = true,
+                        label = { Text("Tanggal") },
+                        trailingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.ArrowDropDown,
+                                contentDescription = "Pilih tanggal"
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true
+                    )
+
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .clickable(
+                                interactionSource = interactionSource,
+                                indication = null
+                            ) {
+
+                                val calendar = Calendar.getInstance()
+
+//                                        val parsedDate = SimpleDateFormat(
+//                                            "yyyy-MM-dd",
+//                                            Locale.US
+//                                        ).parse(toDateDate)
+//                                        if (parsedDate != null) {
+//                                            calendar.time = parsedDate
+//                                        }
+
+                                // Parse tanggal hanya jika tidak kosong
+                                if (tgl.isNotBlank()) {
+                                    try {
+                                        val dateFormat = SimpleDateFormat(
+                                            "yyyy-MM-dd",
+                                            Locale.US
+                                        ).apply {
+                                            isLenient = false
+                                        }
+
+                                        val parsedDate = dateFormat.parse(tgl)
+
+                                        if (parsedDate != null) {
+                                            calendar.time = parsedDate
+                                        }
+                                    } catch (e: Exception) {
+                                        // Gunakan tanggal hari ini jika format tidak valid
+                                        calendar.time = Calendar.getInstance().time
+                                    }
+                                }
+
+
+                                DatePickerDialog(
+                                    context,
+                                    { _, year, month, day ->
+
+                                        tgl = String.format(
+                                            Locale.US,
+                                            "%04d-%02d-%02d",
+                                            year,
+                                            month + 1,
+                                            day
+                                        )
+
+                                    },
+                                    calendar.get(Calendar.YEAR),
+                                    calendar.get(Calendar.MONTH),
+                                    calendar.get(Calendar.DAY_OF_MONTH)
+                                ).show()
+                            }
+                    )
+                }
+
+//                // JAM - TIDAK BISA DIUBAH
+//                OutlinedTextField(
+//                    value = toDateTime,
+//                    onValueChange = {},
+//                    readOnly = true,
+//                    label = { Text("Waktu") },
+//                    modifier = Modifier.weight(1f),
+//                    singleLine = true
+//                )
+            }
+        }
+        Spacer(modifier = Modifier.height(1.dp))
 
 //        Text(
 //            text = "Income Tracker",
@@ -243,7 +370,8 @@ fun IncomeTrackerScreen(token: String) {
                 val value = amount.toDoubleOrNull() ?: 0.0
                 if (value > 0 && selectedCOAId != null) {
                     val newExpense = Transaction(
-                        date = LocalDate.now().toString(),
+//                        date = LocalDate.now().toString(),
+                        date = tgl.toString(),
                         coa_id = selectedCOAId!!,
                         total = value,
                         description = description,

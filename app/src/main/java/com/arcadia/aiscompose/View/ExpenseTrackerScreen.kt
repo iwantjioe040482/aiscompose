@@ -1,6 +1,7 @@
 package com.arcadia.aiscompose.View
 
 
+import android.app.DatePickerDialog
 import androidx.compose.runtime.*
 import com.arcadia.aiscompose.Model.Transaction
 import androidx.compose.ui.Modifier
@@ -31,12 +32,24 @@ import androidx.compose.ui.Alignment
 import com.arcadia.aiscompose.Model.COAItem
 import java.util.TimeZone
 import android.util.Log
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.ui.text.font.FontWeight
+import java.util.Calendar
+import androidx.compose.ui.platform.LocalContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ExpenseTrackerScreen(token: String) {
+
+    val context = LocalContext.current
+
+    val interactionSource = remember {
+        MutableInteractionSource()
+    }
+
     //val vm: COAViewModel = viewModel()
     //val vm2: TransactionViewModel = viewModel()
     val factory2 = remember { COAViewModelFactory(token) }
@@ -56,6 +69,12 @@ fun ExpenseTrackerScreen(token: String) {
 
     var priority by remember { mutableStateOf("Keinginan") }
     var priorityExpanded by remember { mutableStateOf(false) }
+
+    var tgl by remember {
+//        mutableStateOf("")
+        mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()))
+    }
+
 
     LaunchedEffect(token) {
         vm2.setToken(token)
@@ -101,8 +120,8 @@ fun ExpenseTrackerScreen(token: String) {
         // Transaction Dropdown - Left-Right (1 row, 2 columns)
         Row(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 1.dp),
+                .fillMaxWidth(),
+//                .padding(vertical = 1.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
@@ -114,13 +133,13 @@ fun ExpenseTrackerScreen(token: String) {
 
             Box(
                 modifier = Modifier
-                    .weight(2f)
+                    .weight(1f)
                     .alignByBaseline()
             ) {
                 Row(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                        .fillMaxWidth(),
+//                        .padding(horizontal = 1.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TextButton(onClick = { transactionExpanded = true }) {
@@ -231,7 +250,6 @@ fun ExpenseTrackerScreen(token: String) {
 
         Spacer(modifier = Modifier.height(1.dp))
 
-
         val balanceValue = balance.firstOrNull()?.Balance ?: 0.0
         Row(
             modifier = Modifier
@@ -271,6 +289,113 @@ fun ExpenseTrackerScreen(token: String) {
 //            style = MaterialTheme.typography.headlineMedium
 //        )
 
+        Spacer(modifier = Modifier.height(1.dp))
+
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+
+            Text(
+                text = "Tanggal",
+                fontWeight = FontWeight.Medium
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+
+                // TANGGAL - BISA DIUBAH
+                Box(modifier = Modifier.weight(1.5f)) {
+
+                    OutlinedTextField(
+                        value = tgl,
+                        onValueChange = {},
+                        readOnly = true,
+                        label = { Text("Tanggal") },
+                        trailingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.ArrowDropDown,
+                                contentDescription = "Pilih tanggal"
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true
+                    )
+
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .clickable(
+                                interactionSource = interactionSource,
+                                indication = null
+                            ) {
+
+                                val calendar = Calendar.getInstance()
+
+//                                        val parsedDate = SimpleDateFormat(
+//                                            "yyyy-MM-dd",
+//                                            Locale.US
+//                                        ).parse(toDateDate)
+//                                        if (parsedDate != null) {
+//                                            calendar.time = parsedDate
+//                                        }
+
+                                // Parse tanggal hanya jika tidak kosong
+                                if (tgl.isNotBlank()) {
+                                    try {
+                                        val dateFormat = SimpleDateFormat(
+                                            "yyyy-MM-dd",
+                                            Locale.US
+                                        ).apply {
+                                            isLenient = false
+                                        }
+
+                                        val parsedDate = dateFormat.parse(tgl)
+
+                                        if (parsedDate != null) {
+                                            calendar.time = parsedDate
+                                        }
+                                    } catch (e: Exception) {
+                                        // Gunakan tanggal hari ini jika format tidak valid
+                                        calendar.time = Calendar.getInstance().time
+                                    }
+                                }
+
+
+                                DatePickerDialog(
+                                    context,
+                                    { _, year, month, day ->
+
+                                        tgl = String.format(
+                                            Locale.US,
+                                            "%04d-%02d-%02d",
+                                            year,
+                                            month + 1,
+                                            day
+                                        )
+
+                                    },
+                                    calendar.get(Calendar.YEAR),
+                                    calendar.get(Calendar.MONTH),
+                                    calendar.get(Calendar.DAY_OF_MONTH)
+                                ).show()
+                            }
+                    )
+                }
+
+//                // JAM - TIDAK BISA DIUBAH
+//                OutlinedTextField(
+//                    value = toDateTime,
+//                    onValueChange = {},
+//                    readOnly = true,
+//                    label = { Text("Waktu") },
+//                    modifier = Modifier.weight(1f),
+//                    singleLine = true
+//                )
+            }
+        }
         Spacer(modifier = Modifier.height(1.dp))
 
         // COA Dropdown
@@ -366,7 +491,8 @@ fun ExpenseTrackerScreen(token: String) {
 
                 if (value > 0 && selectedCOAId != null) {
                     val newExpense = Transaction(
-                        date = LocalDate.now().toString(),
+//                        date = LocalDate.now().toString(),
+                        date = tgl.toString(),
                         coa_id = selectedCOAId!!,
                         total = value,
                         description = description,

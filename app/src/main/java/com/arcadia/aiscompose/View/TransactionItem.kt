@@ -41,7 +41,7 @@ fun TransactionItem(e: TransactionView) {
                 )
             }
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(1.dp))
 
             //e.coa_name?.let {
             //    if (it.isNotBlank()) {
