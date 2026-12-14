@@ -296,11 +296,11 @@ fun ExpenseTrackerScreen(token: String) {
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
 
-            Text(
-                text = "Tanggal",
-                fontWeight = FontWeight.Medium
-            )
-
+//            Text(
+//                text = "Tanggal",
+//                fontWeight = FontWeight.Medium
+//            )
+//
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)

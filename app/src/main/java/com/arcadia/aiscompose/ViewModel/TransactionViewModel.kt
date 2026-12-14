@@ -332,12 +332,14 @@ class TransactionViewModel  : ViewModel() {
         }
     }
 
-    fun fetchExpenseByCoa(coaId: String) {
+    fun fetchExpenseByCoa(coaId: String,
+                          fromDate: String?,
+                          toDate: String?) {
         viewModelScope.launch {
             try {
 //                val data = api.getExpense()
 //                _transactionList.value = data
-                val data = TransactionRepository.getExpenseByCoa(token.value,coaId)
+                val data = TransactionRepository.getExpenseByCoa(token.value,coaId,fromDate,toDate)
                 _transactionList.clear()          // 🔴 Hapus data lama
                 _transactionList.addAll (data)
 

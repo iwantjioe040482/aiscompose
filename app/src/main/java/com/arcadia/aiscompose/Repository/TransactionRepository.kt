@@ -47,8 +47,10 @@ object TransactionRepository {
         return api.getExpense("Bearer $token")
     }
 
-    suspend fun getExpenseByCoa(token: String,coaId: String): List<TransactionView> {
-        return api.getExpenseByCoa("Bearer $token",coaId)
+    suspend fun getExpenseByCoa(token: String,coaId: String,
+                                fromDate: String?,
+                                toDate: String?): List<TransactionView> {
+        return api.getExpenseByCoa("Bearer $token",coaId,fromDate,toDate)
     }
 
     suspend fun getIncome(token: String): List<TransactionView> {

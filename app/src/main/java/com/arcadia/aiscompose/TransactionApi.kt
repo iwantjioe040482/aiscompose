@@ -82,7 +82,7 @@ interface TransactionApi {
     suspend fun getExpense(@Header("Authorization") token: String): List<TransactionView>
 
     @GET("expensebycoa/{coaId}")
-    suspend fun getExpenseByCoa(@Header("Authorization") token: String,@Path("coaId") id: String): List<TransactionView>
+    suspend fun getExpenseByCoa(@Header("Authorization") token: String,@Path("coaId") id: String,@Query("fromdate") fromdate: String?,@Query("todate")  todate: String?): List<TransactionView>
 
     @GET("income")
     suspend fun getIncome(@Header("Authorization") token: String): List<TransactionView>

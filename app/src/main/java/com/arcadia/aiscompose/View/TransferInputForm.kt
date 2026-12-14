@@ -1,11 +1,15 @@
 package com.arcadia.aiscompose.View
 
+import android.app.DatePickerDialog
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.runtime.*
 import androidx.compose.material3.*
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Modifier
@@ -24,12 +28,30 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.runtime.setValue
 //import androidx.compose.ui.text.input.KeyboardOptions
+import java.util.Calendar
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TransferInputForm(token: String) {
-//    val viewModel: TransactionViewModel = viewModel()
+
+    val context = LocalContext.current
+
+    val interactionSource = remember {
+        MutableInteractionSource()
+    }
+
+    //    val viewModel: TransactionViewModel = viewModel()
     val paymentOptions = listOf("BCA","Blue", "CIMB", "Cash","Flazz","GoPay","Hana","HSBC","Mandiri","Octo", "Ovo", "ShopeePay")
 
     var source by remember { mutableStateOf(paymentOptions.first()) }
@@ -47,6 +69,11 @@ fun TransferInputForm(token: String) {
     val vm: COAIncomeViewModel = viewModel(factory = factory2)
 
     val transferResult by vm2.transferResult.collectAsState()
+
+    var tgl by remember {
+//        mutableStateOf("")
+        mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()))
+    }
 
     LaunchedEffect(token) {
         vm2.setToken(token)
@@ -77,6 +104,109 @@ fun TransferInputForm(token: String) {
         }
 
         item {
+
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+
+                    // TANGGAL - BISA DIUBAH
+                    Box(modifier = Modifier.weight(1.5f)) {
+
+                        OutlinedTextField(
+                            value = tgl,
+                            onValueChange = {},
+                            readOnly = true,
+                            label = { Text("Tanggal") },
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.ArrowDropDown,
+                                    contentDescription = "Pilih tanggal"
+                                )
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true
+                        )
+
+                        Box(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .clickable(
+                                    interactionSource = interactionSource,
+                                    indication = null
+                                ) {
+
+                                    val calendar = Calendar.getInstance()
+
+//                                        val parsedDate = SimpleDateFormat(
+//                                            "yyyy-MM-dd",
+//                                            Locale.US
+//                                        ).parse(toDateDate)
+//                                        if (parsedDate != null) {
+//                                            calendar.time = parsedDate
+//                                        }
+
+                                    // Parse tanggal hanya jika tidak kosong
+                                    if (tgl.isNotBlank()) {
+                                        try {
+                                            val dateFormat = SimpleDateFormat(
+                                                "yyyy-MM-dd",
+                                                Locale.US
+                                            ).apply {
+                                                isLenient = false
+                                            }
+
+                                            val parsedDate = dateFormat.parse(tgl)
+
+                                            if (parsedDate != null) {
+                                                calendar.time = parsedDate
+                                            }
+                                        } catch (e: Exception) {
+                                            // Gunakan tanggal hari ini jika format tidak valid
+                                            calendar.time = Calendar.getInstance().time
+                                        }
+                                    }
+
+
+                                    DatePickerDialog(
+                                        context,
+                                        { _, year, month, day ->
+
+                                            tgl = String.format(
+                                                Locale.US,
+                                                "%04d-%02d-%02d",
+                                                year,
+                                                month + 1,
+                                                day
+                                            )
+
+                                        },
+                                        calendar.get(Calendar.YEAR),
+                                        calendar.get(Calendar.MONTH),
+                                        calendar.get(Calendar.DAY_OF_MONTH)
+                                    ).show()
+                                }
+                        )
+                    }
+
+//                // JAM - TIDAK BISA DIUBAH
+//                OutlinedTextField(
+//                    value = toDateTime,
+//                    onValueChange = {},
+//                    readOnly = true,
+//                    label = { Text("Waktu") },
+//                    modifier = Modifier.weight(1f),
+//                    singleLine = true
+//                )
+                }
+            }
+            Spacer(modifier = Modifier.height(1.dp))
+
             // Source Dropdown
             ExposedDropdownMenuBox(
                 expanded = expandedSource,

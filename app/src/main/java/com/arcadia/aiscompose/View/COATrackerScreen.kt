@@ -21,7 +21,13 @@ import androidx.compose.ui.Alignment
 import com.arcadia.aiscompose.Model.COAItem
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import java.util.Calendar
+import androidx.compose.ui.text.font.FontWeight
+import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun COATrackerScreen(token: String) {
     //val vm: COAViewModel = viewModel()
@@ -36,21 +42,31 @@ fun COATrackerScreen(token: String) {
     var coaname by remember { mutableStateOf("Cash") }
     var transactionExpanded by remember { mutableStateOf(false) }
 
+    var fromDate by remember { mutableStateOf<Long?>(null) }
+    var toDate by remember { mutableStateOf<Long?>(null) }
 
+    var showFromDatePicker by remember { mutableStateOf(false) }
+    var showToDatePicker by remember { mutableStateOf(false) }
+    var refreshTrigger by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(token) {
         vm2.setToken(token)
         vm.setToken(token)
 
-        vm2.fetchExpense()
+//        vm2.fetchExpense()
 //        vm.fetchCOAExpense()
         vm.fetchCOAAll()
 
     }
 
-    LaunchedEffect(coaname) {
+    LaunchedEffect(transaction,coaname,
+        fromDate,
+        toDate,
+        refreshTrigger) {
         vm2.fetchBalanceByCOA(transaction)
-        vm2.fetchExpenseByCoa(coaname)
+        vm2.fetchExpenseByCoa(coaname,
+            formatApiDate(fromDate),
+            formatApiDate(toDate))
     }
 
 
@@ -60,6 +76,61 @@ fun COATrackerScreen(token: String) {
     val transactionList : List<TransactionView> = vm2.transactionList
     val coaList : List<COAItem> = vm.coatransList
     var showBalance by remember { mutableStateOf(false) }
+
+    if (showFromDatePicker) {
+        val datePickerState = rememberDatePickerState(
+            initialSelectedDateMillis = fromDate
+        )
+
+        DatePickerDialog(
+            onDismissRequest = { showFromDatePicker = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    fromDate = datePickerState.selectedDateMillis
+                    showFromDatePicker = false
+                }) {
+                    Text("OK")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    showFromDatePicker = false
+                }) {
+                    Text("Cancel")
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
+    }
+
+    if (showToDatePicker) {
+        val datePickerState = rememberDatePickerState(
+            initialSelectedDateMillis = toDate
+        )
+
+        DatePickerDialog(
+            onDismissRequest = { showToDatePicker = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    toDate = datePickerState.selectedDateMillis
+                    showToDatePicker = false
+                }) {
+                    Text("OK")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    showToDatePicker = false
+                }) {
+                    Text("Cancel")
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
+    }
+
 
     Column(
         modifier = Modifier
@@ -76,6 +147,41 @@ fun COATrackerScreen(token: String) {
                 .fillMaxWidth() // <- penting agar bisa center
                 .padding(bottom = 1.dp)
         )
+
+        Spacer(modifier = Modifier.height(1.dp))
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            OutlinedButton(
+                onClick = { showFromDatePicker = true },
+                modifier = Modifier.weight(1f)
+            ) {
+                Text("Dari: ${formatDate(fromDate)}")
+            }
+
+            OutlinedButton(
+                onClick = { showToDatePicker = true },
+                modifier = Modifier.weight(1f)
+            ) {
+                Text("Sampai: ${formatDate(toDate)}")
+            }
+
+            IconButton(
+                onClick = { refreshTrigger++ }
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Refresh,
+                    contentDescription = "Refresh"
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(1.dp))
 
         // Transaction Dropdown - Left-Right (1 row, 2 columns)
         Row(
@@ -173,3 +279,20 @@ fun COATrackerScreen(token: String) {
     }
 }
 
+fun formatDate(date: Long?): String {
+    return date?.let {
+        java.text.SimpleDateFormat(
+            "dd-MM-yyyy",
+            java.util.Locale("id", "ID")
+        ).format(java.util.Date(it))
+    } ?: "Pilih"
+}
+
+fun formatApiDate(date: Long?): String? {
+    return date?.let {
+        Instant.ofEpochMilli(it)
+            .atZone(ZoneOffset.UTC)
+            .toLocalDate()
+            .format(DateTimeFormatter.ISO_LOCAL_DATE)
+    }
+}
