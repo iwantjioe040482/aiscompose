@@ -306,7 +306,7 @@ fun TransferInputForm(token: String) {
                 onClick = {
                     if (amountText.isNotBlank())
                     {
-                        vm2.submitTransfer(source, destination, amountText.toDoubleOrNull() ?: 0.0)
+                        vm2.submitTransfer(source, destination, amountText.toDoubleOrNull() ?: 0.0,tgl)
                         source =paymentOptions.first()
                         destination=paymentOptions.last()
                         amountText=""

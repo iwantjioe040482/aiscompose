@@ -317,12 +317,13 @@ class TransactionViewModel  : ViewModel() {
         }
     }
 
-    fun fetchDailyExpense() {
+    fun fetchDailyExpense(fromDate: String,
+                          toDate: String) {
         viewModelScope.launch {
             try {
 //                val data = api.getDailyExpense()
 //                _dailyexpenseList.value = data
-                val data = TransactionRepository.getDailyExpense(token.value)
+                val data = TransactionRepository.getDailyExpense(token.value, fromDate,toDate)
                 _dailyexpenseList.clear()          // 🔴 Hapus data lama
                 _dailyexpenseList.addAll (data)
 
@@ -395,7 +396,8 @@ class TransactionViewModel  : ViewModel() {
         }
     }
 
-    fun submitTransfer(from: String,To: String, Amount : Double, onSuccess: () -> Unit = {}, onError: (Throwable) -> Unit = {})
+    fun submitTransfer(from: String,To: String, Amount : Double,
+                       tgl: String, onSuccess: () -> Unit = {}, onError: (Throwable) -> Unit = {})
     {
         viewModelScope.launch {
             try {
@@ -403,7 +405,7 @@ class TransactionViewModel  : ViewModel() {
 //                _transactionList.clear()          // 🔴 Hapus data lama
 //                _transactionList.addAll (data)
 
-                val request = TransferRequest(from, To, Amount)
+                val request = TransferRequest(from, To, Amount,tgl)
                 val response =TransactionRepository.postTransfer(token.value,request)
                 Log.d("TransferViewModel", "Response from server: $response")
                 _transferResult.value = response

@@ -85,8 +85,8 @@ object TransactionRepository {
         return api.getTax("Bearer $token")
     }
 
-    suspend fun getDailyExpense(token: String): List<DailyReport> {
-        return api.getDailyExpense("Bearer $token")
+    suspend fun getDailyExpense(token: String,fromDate: String,toDate: String): List<DailyReport> {
+        return api.getDailyExpense("Bearer $token",fromDate,toDate)
     }
 
     suspend fun getCOAList(token: String): List<COAItem> {

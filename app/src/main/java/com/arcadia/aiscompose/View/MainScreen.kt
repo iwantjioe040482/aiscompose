@@ -23,6 +23,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.sp
 import com.arcadia.aiscompose.ViewModel.LoginViewModel
+import androidx.lifecycle.ViewModel
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.arcadia.aiscompose.ViewModel.ChangePasswordViewModel
@@ -44,6 +45,14 @@ import kotlinx.coroutines.delay
 import java.util.Date
 import java.text.SimpleDateFormat
 import java.util.Locale
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.arcadia.aiscompose.BillApi
+import com.arcadia.aiscompose.ViewModel.BillViewModel
+import com.arcadia.aiscompose.Repository.BillViewModelFactory
+import com.arcadia.aiscompose.TransactionApi
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+
 
 // helper untuk cek expired
 fun isTokenExpired(token: String?): Boolean {
@@ -139,6 +148,23 @@ fun MainScreen(tokenState: MutableState<String?>,  onLogout: () -> Unit,viewMode
             }
         }
     }
+
+    val retrofit = Retrofit.Builder()
+        //        .baseUrl("http://8.222.205.20:3000/") // Ganti URL ini
+        .baseUrl("https://tosft.my.id/") // ganti dengan URL kamu
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+
+    val api = retrofit.create(BillApi::class.java)
+//    val api = RetrofitClient.instance
+//        .create(BillApi::class.java)
+
+    val billViewModel: BillViewModel = viewModel(
+        factory = BillViewModelFactory(api)
+    )
+
+    val tariffListrik = 1444.7
+    val tariffAir = 5000.0
 
     LaunchedEffect(Unit) {
         if (!locationPermission.status.isGranted) {
@@ -269,6 +295,11 @@ fun MainScreen(tokenState: MutableState<String?>,  onLogout: () -> Unit,viewMode
                         "Income" -> IncomeScreen(token)
                         "GroupIncome" -> GroupIncomeScreen(token)
                         "ExpensePriority" -> ExpensePriorityScreen(token)
+                        "Billing"->BillScreen(
+                            viewModel = billViewModel,
+                            tariffListrik = tariffListrik,
+                            tariffAir = tariffAir
+                        )
                         "Daily" -> DailyExpenseScreen(token)
                         "COAAccess"-> COAScreen(token)
                         "Assets" -> AssetScreen(token)

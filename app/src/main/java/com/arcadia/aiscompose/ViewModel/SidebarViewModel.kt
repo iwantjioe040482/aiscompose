@@ -22,7 +22,7 @@ class SidebarViewModel : ViewModel() {
         viewModelScope.launch {
             _menuItems.value =
                 listOf(
-                    MenuItem(route = "Home", label = "Home", id = "Home"),
+                    MenuItem(route = "Home", label = "Dashbboard", id = "Home"),
                     MenuItem(route = "Chat", label = "Chat", id = "Chat"),
                     MenuItem(route = "PartInput", label = "Vehicle Part", id = "PartInput"),
 
@@ -35,16 +35,17 @@ class SidebarViewModel : ViewModel() {
                     MenuItem(route = "HomePartInput", label = "Item", id = "HomePartInput"),
                     MenuItem(route = "LocationInput", label = "Location", id = "LocationInput"),
                     MenuItem(route = "Inventory", label = "Inventory", id = "Inventory"),
-                   MenuItem(route = "SupplierInput", label = "Supplier", id = "SupplierInput"),
+                    MenuItem(route = "SupplierInput", label = "Supplier", id = "SupplierInput"),
                     MenuItem(route = "PricelistInput", label = "Pricelist", id = "PricelistInput")
                             )
                     ),
                     MenuItem(
-                        label = "House",
+                        label = "Home",
                         id = "House",
                         children = listOf(
                             MenuItem(route = "WaterInput", label = "Water", id = "WaterInput"),
-                            MenuItem(route = "ElectricityInput", label = "Electricity", id = "ElectricityInput")
+                            MenuItem(route = "ElectricityInput", label = "Electricity", id = "ElectricityInput"),
+                            MenuItem(route = "Billing", label = "Billing", id = "Billing")
                         )
                     ),
                     // Report Group
@@ -57,12 +58,12 @@ class SidebarViewModel : ViewModel() {
                         MenuItem(route = "Transfer", label = "Transfer", id = "Transfer")
                     )
                     ),
-                    MenuItem(route = "Assets", label = "Assets", id = "Assets"),
                     // Report Group
                     MenuItem(
                         label = "Report",
                         id = "Report",
                         children = listOf(
+                            MenuItem(route = "Assets", label = "Assets", id = "Assets"),
                             MenuItem(label = "Trend Report", id = "Trend",
                                 children = listOf(
                                     MenuItem(label = "Monthly", id = "Monthly",

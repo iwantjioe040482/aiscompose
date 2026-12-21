@@ -94,7 +94,9 @@ interface TransactionApi {
     suspend fun submitCOAUser(@Header("Authorization") token: String,@Body selectedItems: List<CoaUserPostDTO>)
 
     @GET("dailyexpense")
-    suspend fun getDailyExpense(@Header("Authorization") token: String): List<DailyReport>
+    suspend fun getDailyExpense(@Header("Authorization") token: String,
+                                @Query("from_date") fromDate: String,
+                                @Query("to_date") toDate: String): List<DailyReport>
 
     @GET("monthlyexpense")
     suspend fun getExpenseReport(@Header("Authorization") token: String): List<Expense>
