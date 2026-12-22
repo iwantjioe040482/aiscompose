@@ -33,6 +33,7 @@ import java.util.Date
 import java.util.Locale
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import java.util.Calendar
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -47,10 +48,10 @@ fun IncomeTrackerScreen(token: String) {
         MutableInteractionSource()
     }
 
-    var selectedCOAId by remember { mutableStateOf<Int?>(null) }
-    var coaExpanded by remember { mutableStateOf(false) }
-    var description by remember { mutableStateOf("") }
-    var amount by remember { mutableStateOf("") }
+    var selectedCOAId by rememberSaveable { mutableStateOf<Int?>(null) }
+    var coaExpanded by rememberSaveable { mutableStateOf(false) }
+    var description by rememberSaveable { mutableStateOf("") }
+    var amount by rememberSaveable { mutableStateOf("") }
     //val vm: COAIncomeViewModel = viewModel()
  // val vm2: TransactionViewModel = viewModel()
     val factory2 = remember { COAIncomeViewModelFactory(token) }
@@ -62,10 +63,10 @@ fun IncomeTrackerScreen(token: String) {
 
 //    val data by vm.coaList.collectAsState()
 
-    var transaction by remember { mutableStateOf("Cash") }
-    var transactionExpanded by remember { mutableStateOf(false) }
+    var transaction by rememberSaveable { mutableStateOf("Cash") }
+    var transactionExpanded by rememberSaveable { mutableStateOf(false) }
 
-    var tgl by remember {
+    var tgl by rememberSaveable {
 //        mutableStateOf("")
         mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()))
     }

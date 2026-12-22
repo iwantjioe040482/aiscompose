@@ -36,6 +36,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.text.font.FontWeight
 import java.util.Calendar
 import androidx.compose.ui.platform.LocalContext
@@ -58,19 +59,19 @@ fun ExpenseTrackerScreen(token: String) {
     val vm2 : TransactionViewModel = viewModel(factory = factory)
     val vm: COAViewModel = viewModel(factory = factory2)
 
-    var transaction by remember { mutableStateOf("Cash") }
-    var transactionExpanded by remember { mutableStateOf(false) }
+    var transaction by rememberSaveable { mutableStateOf("Cash") }
+    var transactionExpanded by rememberSaveable { mutableStateOf(false) }
 
-    var selectedCOAId by remember { mutableStateOf<Int?>(null) }
-    var coaExpanded by remember { mutableStateOf(false) }
+    var selectedCOAId by rememberSaveable { mutableStateOf<Int?>(null) }
+    var coaExpanded by rememberSaveable { mutableStateOf(false) }
 
-    var description by remember { mutableStateOf("") }
-    var amount by remember { mutableStateOf("") }
+    var description by rememberSaveable { mutableStateOf("") }
+    var amount by rememberSaveable { mutableStateOf("") }
 
-    var priority by remember { mutableStateOf("Keinginan") }
-    var priorityExpanded by remember { mutableStateOf(false) }
+    var priority by rememberSaveable { mutableStateOf("Keinginan") }
+    var priorityExpanded by rememberSaveable { mutableStateOf(false) }
 
-    var tgl by remember {
+    var tgl by rememberSaveable {
 //        mutableStateOf("")
         mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()))
     }

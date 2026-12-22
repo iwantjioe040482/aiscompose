@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 //import androidx.compose.ui.text.input.KeyboardOptions
 import java.util.Calendar
@@ -54,12 +55,12 @@ fun TransferInputForm(token: String) {
     //    val viewModel: TransactionViewModel = viewModel()
     val paymentOptions = listOf("BCA","Blue", "CIMB", "Cash","Flazz","GoPay","Hana","HSBC","Mandiri","Octo", "Ovo", "ShopeePay")
 
-    var source by remember { mutableStateOf(paymentOptions.first()) }
-    var destination by remember { mutableStateOf(paymentOptions.last()) }
-    var amountText by remember { mutableStateOf("") }
+    var source by rememberSaveable { mutableStateOf(paymentOptions.first()) }
+    var destination by rememberSaveable { mutableStateOf(paymentOptions.last()) }
+    var amountText by rememberSaveable { mutableStateOf("") }
 
-    var expandedSource by remember { mutableStateOf(false) }
-    var expandedDestination by remember { mutableStateOf(false) }
+    var expandedSource by rememberSaveable { mutableStateOf(false) }
+    var expandedDestination by rememberSaveable { mutableStateOf(false) }
 
 //    val transferResult by viewModel.transferResult.collectAsState()
     val factory = remember { TransactionViewModelFactory(token) }
@@ -70,7 +71,7 @@ fun TransferInputForm(token: String) {
 
     val transferResult by vm2.transferResult.collectAsState()
 
-    var tgl by remember {
+    var tgl by rememberSaveable {
 //        mutableStateOf("")
         mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()))
     }

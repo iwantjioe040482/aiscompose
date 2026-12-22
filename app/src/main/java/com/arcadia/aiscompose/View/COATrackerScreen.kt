@@ -42,8 +42,30 @@ fun COATrackerScreen(token: String) {
     var coaname by remember { mutableStateOf("Cash") }
     var transactionExpanded by remember { mutableStateOf(false) }
 
-    var fromDate by remember { mutableStateOf<Long?>(null) }
-    var toDate by remember { mutableStateOf<Long?>(null) }
+    val defaultFromDate = remember {
+        val cal = Calendar.getInstance()
+        cal.set(Calendar.DAY_OF_MONTH, 1)
+        cal.set(Calendar.HOUR_OF_DAY, 0)
+        cal.set(Calendar.MINUTE, 0)
+        cal.set(Calendar.SECOND, 0)
+        cal.set(Calendar.MILLISECOND, 0)
+        cal.timeInMillis
+    }
+
+    val defaultToDate = remember {
+        Calendar.getInstance().timeInMillis
+    }
+
+    var fromDate by remember {
+        mutableStateOf<Long?>(defaultFromDate)
+    }
+
+    var toDate by remember {
+        mutableStateOf<Long?>(defaultToDate)
+    }
+
+//    var fromDate by remember { mutableStateOf<Long?>(null) }
+//    var toDate by remember { mutableStateOf<Long?>(null) }
 
     var showFromDatePicker by remember { mutableStateOf(false) }
     var showToDatePicker by remember { mutableStateOf(false) }
